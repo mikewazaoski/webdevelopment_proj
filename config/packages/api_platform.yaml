@@ -5,3 +5,8 @@ api_platform:
         stateless: true
         cache_headers:
             vary: ['Content-Type', 'Authorization', 'Origin']
+    swagger:
+        versions: [3]
+    # Disable Hydra format for simpler responses
+    enable_docs: true
+    show_webby: false

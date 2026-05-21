@@ -765,14 +765,14 @@
         <div class="card-grid">
             <div class="product-card reveal d1">
                 <div class="product-card__img-wrap">
-                    <img src="{{ asset('image/dryfood.png') }}" alt="Premium Dog Food">
+                    <img src="{{ asset('image/home1st.png') }}" alt="Premium Dog Food">
                     <span class="product-card__badge">Trending</span>
                 </div>
                 <div class="product-card__body">
                     <p class="product-card__name">Premium Dog Food</p>
                     <p class="product-card__desc">Nutritionally complete formula for adult dogs of all breeds.</p>
                     <div class="product-card__footer">
-                        <span class="product-card__price">$45.99</span>
+                        <span class="product-card__price">₱450.00</span>
                         {% if app.user %}
                             <a href="{{ path('app_product_index') }}" class="product-card__link">View <i class="fas fa-arrow-right"></i></a>
                         {% else %}
@@ -784,14 +784,14 @@
 
             <div class="product-card reveal d2">
                 <div class="product-card__img-wrap">
-                    <img src="{{ asset('image/cathis.png') }}" alt="Cat Toy Set">
+                    <img src="{{ asset('image/cathis.png') }}" alt="Cat Premium Food">
                     <span class="product-card__badge">Trending</span>
                 </div>
                 <div class="product-card__body">
-                    <p class="product-card__name">Cat Toy Set</p>
-                    <p class="product-card__desc">Interactive set designed to stimulate and engage indoor cats.</p>
+                    <p class="product-card__name">Cat Premium Food</p>
+                    <p class="product-card__desc">Nutritionally complete formula for adult cats of all breeds.</p>
                     <div class="product-card__footer">
-                        <span class="product-card__price">$24.99</span>
+                        <span class="product-card__price">₱249.99</span>
                         {% if app.user %}
                             <a href="{{ path('app_product_index') }}" class="product-card__link">View <i class="fas fa-arrow-right"></i></a>
                         {% else %}
@@ -803,14 +803,14 @@
 
             <div class="product-card reveal d3">
                 <div class="product-card__img-wrap">
-                    <img src="{{ asset('image/dryfood.png') }}" alt="Pet Supplements">
+                    <img src="{{ asset('image/dryfood.png') }}" alt="Pet Treats">
                     <span class="product-card__badge">Trending</span>
                 </div>
                 <div class="product-card__body">
-                    <p class="product-card__name">Pet Supplements</p>
+                    <p class="product-card__name">Pet Treats</p>
                     <p class="product-card__desc">Vitamin-rich health boosters to keep your pet at their best.</p>
                     <div class="product-card__footer">
-                        <span class="product-card__price">$32.99</span>
+                        <span class="product-card__price">₱320.99</span>
                         {% if app.user %}
                             <a href="{{ path('app_product_index') }}" class="product-card__link">View <i class="fas fa-arrow-right"></i></a>
                         {% else %}
@@ -822,14 +822,14 @@
 
             <div class="product-card reveal d4">
                 <div class="product-card__img-wrap">
-                    <img src="{{ asset('image/cathis.png') }}" alt="Comfort Pet Bed">
+                    <img src="{{ asset('image/dogrun.png') }}" alt="Healthy Meal">
                     <span class="product-card__badge">Trending</span>
                 </div>
                 <div class="product-card__body">
-                    <p class="product-card__name">Comfort Pet Bed</p>
-                    <p class="product-card__desc">Plush, orthopedic sleeping surface for restful nights.</p>
+                    <p class="product-card__name">Healthy Meal</p>
+                    <p class="product-card__desc">Supports active play and overall vitality with a balanced, nutritious diet for healthy dogs of all breeds.</p>
                     <div class="product-card__footer">
-                        <span class="product-card__price">$89.99</span>
+                        <span class="product-card__price">₱570.99</span>
                         {% if app.user %}
                             <a href="{{ path('app_product_index') }}" class="product-card__link">View <i class="fas fa-arrow-right"></i></a>
                         {% else %}
@@ -897,7 +897,7 @@
                     The Pet Pantry has completely changed how I care for my dogs. The product quality is outstanding and the customer service is genuinely exceptional. My dogs have never been healthier or happier.
                 </p>
                 <div class="testimonial__author">
-                    <img src="{{ asset('image/founder.png') }}" alt="Sarah Johnson" class="testimonial__avatar">
+                    <img src="{{ asset('image/granny.png') }}" alt="Sarah Johnson" class="testimonial__avatar">
                     <div>
                         <p class="testimonial__name">Sarah Johnson</p>
                         <p class="testimonial__role">Pet Owner &amp; Happy Customer</p>
@@ -923,7 +923,7 @@
         <div class="service-grid">
             <div class="service-card reveal d1">
                 <div class="service-card__img">
-                    <img src="{{ asset('image/dryfood.png') }}" alt="Premium Pet Food">
+                    <img src="{{ asset('image/premium.png') }}" alt="Premium Pet Food">
                 </div>
                 <div class="service-card__body">
                     <p class="service-card__number">01</p>
@@ -939,32 +939,32 @@
 
             <div class="service-card reveal d2">
                 <div class="service-card__img">
-                    <img src="{{ asset('image/cathis.png') }}" alt="Pet Accessories">
+                    <img src="{{ asset('image/treats.jpg') }}" alt="Pet Treats">
                 </div>
                 <div class="service-card__body">
                     <p class="service-card__number">02</p>
-                    <h3 class="service-card__title">Pet Accessories</h3>
-                    <p class="service-card__desc">From cosy beds to interactive toys — everything to keep your pets comfortable, active and entertained.</p>
+                    <h3 class="service-card__title">Pet Treats</h3>
+                    <p class="service-card__desc">Delicious and nutritious treats made to reward pets while supporting overall health and well-being.</p>
                     {% if app.user %}
-                        <a href="{{ path('app_category_index') }}" class="arrow-link">Browse Categories <i class="fas fa-arrow-right"></i></a>
+                        <a href="{{ path('app_product_index') }}" class="arrow-link">Explore Products <i class="fas fa-arrow-right"></i></a>
                     {% else %}
-                        <a href="{{ path('app_register') }}" class="arrow-link">Register to View <i class="fas fa-arrow-right"></i></a>
+                        <a href="{{ path('app_register') }}" class="arrow-link">Sign Up to Shop <i class="fas fa-arrow-right"></i></a>
                     {% endif %}
                 </div>
             </div>
 
             <div class="service-card reveal d3">
                 <div class="service-card__img">
-                    <img src="{{ asset('image/founder.png') }}" alt="Expert Consultation">
+                    <img src="{{ asset('image/dogncat.jpg') }}" alt="Tasty Food">
                 </div>
                 <div class="service-card__body">
                     <p class="service-card__number">03</p>
-                    <h3 class="service-card__title">Expert Consultation</h3>
-                    <p class="service-card__desc">Get personalised guidance from our pet nutrition specialists — tailored to your pet's unique needs.</p>
+                    <h3 class="service-card__title">Tasty Food</h3>
+                    <p class="service-card__desc">Tasty and nutritious treats made for both cats and dogs, perfect for rewarding good behavior while supporting overall health.</p>
                     {% if app.user %}
-                        <a href="{{ path('app_contact_us') }}" class="arrow-link">Contact Us <i class="fas fa-arrow-right"></i></a>
+                        <a href="{{ path('app_product_index') }}" class="arrow-link">Explore Products <i class="fas fa-arrow-right"></i></a>
                     {% else %}
-                        <a href="{{ path('app_register') }}" class="arrow-link">Join the Community <i class="fas fa-arrow-right"></i></a>
+                        <a href="{{ path('app_register') }}" class="arrow-link">Sign Up to Shop <i class="fas fa-arrow-right"></i></a>
                     {% endif %}
                 </div>
             </div>

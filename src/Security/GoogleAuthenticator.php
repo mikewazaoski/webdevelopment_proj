@@ -83,7 +83,7 @@ class GoogleAuthenticator extends OAuth2Authenticator
                 $newUser->setName($name);
                 $newUser->setUsername($this->uniqueUsernameFromEmail($email));
                 $newUser->setPassword($this->passwordHasher->hashPassword($newUser, bin2hex(random_bytes(32))));
-                $newUser->setRoles(['ROLE_STAFF']);
+                $newUser->setRoles(['ROLE_USER', 'ROLE_STAFF']);
                 $newUser->setIsVerified(true);
                 $newUser->setVerificationToken(null);
 
@@ -123,9 +123,7 @@ class GoogleAuthenticator extends OAuth2Authenticator
 
     private function isStaffPortalUser(User $user): bool
     {
-        $roles = $user->getRoles();
-
-        return \in_array('ROLE_STAFF', $roles, true) || \in_array('ROLE_ADMIN', $roles, true);
+        return $user->isStaff() || $user->isAdmin();
     }
 
     /**
@@ -133,13 +131,10 @@ class GoogleAuthenticator extends OAuth2Authenticator
      */
     private function ensureStaffRoleStored(User $user): void
     {
-        $withoutUser = array_values(array_filter(
-            $user->getRoles(),
-            static fn (string $r): bool => 'ROLE_USER' !== $r
-        ));
-        if (\in_array('ROLE_ADMIN', $withoutUser, true) && !\in_array('ROLE_STAFF', $withoutUser, true)) {
-            $withoutUser[] = 'ROLE_STAFF';
-            $user->setRoles(array_values(array_unique($withoutUser)));
+        $currentRoles = $user->getRoles();
+        if (\in_array('ROLE_ADMIN', $currentRoles, true) && !\in_array('ROLE_STAFF', $currentRoles, true)) {
+            $user->addRole('ROLE_STAFF');
+            $user->addRole('ROLE_USER');
         }
     }
 

@@ -24,7 +24,7 @@ class ApiRegistrationController extends AbstractController
         private ValidatorInterface $validator
     ) {}
 
-    #[Route('/api/register', name: 'api_register', methods: ['POST'])]
+    #[Route('/api/register', name: 'api_register', methods: ['POST', 'GET'])]
     public function register(Request $request): JsonResponse
     {
         $data = json_decode($request->getContent(), true);

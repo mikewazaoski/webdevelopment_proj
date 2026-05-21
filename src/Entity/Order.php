@@ -62,9 +62,33 @@ class Order
     #[ORM\JoinColumn(nullable: true)]
     private ?User $createdBy = null;
 
+    /** Groups multiple line items from one mobile checkout. */
+    #[ORM\Column(length: 36, nullable: true)]
+    private ?string $orderRef = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?int $productId = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?int $mobileUserId = null;
+
+    #[ORM\Column(length: 32, nullable: true)]
+    private ?string $paymentMethod = null;
+
+    #[ORM\Column(length: 32, options: ['default' => 'unpaid'])]
+    private string $paymentStatus = 'unpaid';
+
+    #[ORM\Column(length: 128, nullable: true)]
+    private ?string $paymentReference = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTime $paidAt = null;
+
     public function __construct()
     {
         $this->orderDate = new \DateTime();
+        $this->status = 'pending';
+        $this->paymentStatus = 'unpaid';
     }
 
     public function getId(): ?int
@@ -152,6 +176,90 @@ class Order
     public function setCreatedBy(?User $createdBy): static
     {
         $this->createdBy = $createdBy;
+
+        return $this;
+    }
+
+    public function getOrderRef(): ?string
+    {
+        return $this->orderRef;
+    }
+
+    public function setOrderRef(?string $orderRef): static
+    {
+        $this->orderRef = $orderRef;
+
+        return $this;
+    }
+
+    public function getProductId(): ?int
+    {
+        return $this->productId;
+    }
+
+    public function setProductId(?int $productId): static
+    {
+        $this->productId = $productId;
+
+        return $this;
+    }
+
+    public function getMobileUserId(): ?int
+    {
+        return $this->mobileUserId;
+    }
+
+    public function setMobileUserId(?int $mobileUserId): static
+    {
+        $this->mobileUserId = $mobileUserId;
+
+        return $this;
+    }
+
+    public function getPaymentMethod(): ?string
+    {
+        return $this->paymentMethod;
+    }
+
+    public function setPaymentMethod(?string $paymentMethod): static
+    {
+        $this->paymentMethod = $paymentMethod;
+
+        return $this;
+    }
+
+    public function getPaymentStatus(): string
+    {
+        return $this->paymentStatus;
+    }
+
+    public function setPaymentStatus(string $paymentStatus): static
+    {
+        $this->paymentStatus = $paymentStatus;
+
+        return $this;
+    }
+
+    public function getPaymentReference(): ?string
+    {
+        return $this->paymentReference;
+    }
+
+    public function setPaymentReference(?string $paymentReference): static
+    {
+        $this->paymentReference = $paymentReference;
+
+        return $this;
+    }
+
+    public function getPaidAt(): ?\DateTime
+    {
+        return $this->paidAt;
+    }
+
+    public function setPaidAt(?\DateTime $paidAt): static
+    {
+        $this->paidAt = $paidAt;
 
         return $this;
     }

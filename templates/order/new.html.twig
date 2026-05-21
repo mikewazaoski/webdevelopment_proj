@@ -589,6 +589,28 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        // Auto-fill price when product is selected or quantity changes
+        const productSelect = document.querySelector('#order_productName');
+        const quantityInput = document.querySelector('#order_quantity');
+        const priceInput = document.querySelector('#order_price');
+        
+        function updateTotalPrice() {
+            const selectedOption = productSelect?.options[productSelect.selectedIndex];
+            const unitPrice = selectedOption ? parseFloat(selectedOption.getAttribute('data-price')) || 0 : 0;
+            const quantity = parseFloat(quantityInput?.value) || 0;
+            const totalPrice = unitPrice * quantity;
+            if (priceInput) {
+                priceInput.value = totalPrice.toFixed(2);
+            }
+        }
+        
+        if (productSelect) {
+            productSelect.addEventListener('change', updateTotalPrice);
+        }
+        if (quantityInput) {
+            quantityInput.addEventListener('input', updateTotalPrice);
+        }
+        
         const form = document.querySelector('form');
         const submitBtn = form?.querySelector('.btn-primary');
         

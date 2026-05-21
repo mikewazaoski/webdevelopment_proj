@@ -5,6 +5,7 @@ namespace App\Controller;
 use Doctrine\ORM\EntityManagerInterface;
 use App\Entity\User;
 use App\Repository\UserRepository;
+use App\Service\ApiTokenService;
 use App\Service\EmailVerificationService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -19,7 +20,8 @@ class ApiEmailVerificationController extends AbstractController
         private EmailVerificationService $emailVerificationService,
         private UserRepository $userRepository,
         private EntityManagerInterface $entityManager,
-        private UrlGeneratorInterface $urlGenerator
+        private UrlGeneratorInterface $urlGenerator,
+        private ApiTokenService $apiTokenService,
     ) {}
 
     #[Route('/api/verify-email', name: 'api_verify_email', methods: ['POST'])]
@@ -37,7 +39,12 @@ class ApiEmailVerificationController extends AbstractController
             return new JsonResponse(['error' => 'Invalid or expired verification token'], Response::HTTP_BAD_REQUEST);
         }
 
-        return new JsonResponse(['success' => true, 'message' => 'Email verified successfully'], Response::HTTP_OK);
+        return new JsonResponse([
+            'success' => true,
+            'message' => 'Email verified successfully. You can now use the app.',
+            'token' => $this->apiTokenService->generateToken($user),
+            'user' => $this->apiTokenService->serializeUser($user),
+        ], Response::HTTP_OK);
     }
 
     #[Route('/api/resend-verification', name: 'api_resend_verification', methods: ['POST'])]

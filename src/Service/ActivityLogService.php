@@ -106,6 +106,33 @@ class ActivityLogService
         return $sanitized;
     }
 
+    public function logStockChange(User $user, Product $product, int $oldStock, int $newStock, ?string $additionalInfo = null): void
+    {
+        $change = $newStock - $oldStock;
+        $changeType = $change > 0 ? 'STOCK_INCREASE' : ($change < 0 ? 'STOCK_DECREASE' : 'STOCK_UPDATE');
+        
+        $description = "Stock changed from {$oldStock} to {$newStock} for product '{$product->getName()}'";
+        if ($additionalInfo) {
+            $description .= " - {$additionalInfo}";
+        }
+        
+        $this->log(
+            $user,
+            $changeType,
+            'Product',
+            $product->getId(),
+            $description,
+            [
+                'productName' => $product->getName(),
+                'productId' => $product->getId(),
+                'oldStock' => $oldStock,
+                'newStock' => $newStock,
+                'change' => $change,
+                'additionalInfo' => $additionalInfo
+            ]
+        );
+    }
+
     private function formatTargetData(string $entityType, int $entityId, ?array $data = null): string
     {
         // Format: "EntityType: Name (ID: X)" or "EntityType: ID: X"

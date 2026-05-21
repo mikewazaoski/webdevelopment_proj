@@ -16,6 +16,20 @@ class ProductRepository extends ServiceEntityRepository
         parent::__construct($registry, Product::class);
     }
 
+    /**
+     * Get product count by category for chart
+     */
+    public function getCategoryDistribution(): array
+    {
+        return $this->createQueryBuilder('p')
+            ->select('c.name as category, COUNT(p.id) as count')
+            ->leftJoin('p.category', 'c')
+            ->groupBy('c.id, c.name')
+            ->orderBy('count', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
     //    /**
     //     * @return Product[] Returns an array of Product objects
     //     */

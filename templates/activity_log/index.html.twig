@@ -2,6 +2,13 @@
 
 {% block title %}Activity Logs{% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
+{% endblock %}
+
 {% block body %}
 <div>
     <h1 style="color: #8B5E3C; margin-bottom: 30px; font-size: 2.2rem;">📋 Activity Logs</h1>
@@ -51,7 +58,7 @@
 
     <div class="card">
         <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse;">
+            <table id="activityLogTable" class="display responsive nowrap" style="width: 100%; border-collapse: collapse;">
                 <thead>
                     <tr style="background: #f8f9fa; border-bottom: 2px solid #e0e0e0;">
                         <th style="padding: 12px; text-align: left; color: #666; font-weight: 600;">Log ID</th>
@@ -130,10 +137,46 @@
         <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-left: 4px solid #ffc107; border-radius: 4px;">
             <strong>Note:</strong> Activity logs are read-only. They cannot be modified or deleted.
         </div>
-                </tbody>
-            </table>
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#activityLogTable').DataTable({
+                responsive: true,
+                pageLength: 10,
+                lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
+                order: [[0, 'desc']],
+                columnDefs: [
+                    { orderable: false, targets: 7 }
+                ],
+                language: {
+                    search: "Search Logs:",
+                    lengthMenu: "Show _MENU_ logs",
+                    info: "Showing _START_ to _END_ of _TOTAL_ logs",
+                    infoEmpty: "No logs available",
+                    infoFiltered: "(filtered from _MAX_ total logs)",
+                    zeroRecords: "No matching logs found",
+                    paginate: {
+                        first: "First",
+                        last: "Last",
+                        next: "Next",
+                        previous: "Previous"
+                    }
+                },
+                dom: '<"top"lf>rt<"bottom"ip><"clear">'
+            });
+        });
+    </script>
 {% endblock %}
 

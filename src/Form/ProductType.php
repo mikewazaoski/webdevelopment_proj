@@ -27,14 +27,6 @@ class ProductType extends AbstractType
                 ],
             ])
             ->add('description')
-            ->add('stock', NumberType::class, [
-                'label' => 'Stock',
-                'scale' => 0,
-                'attr' => [
-                    'min' => 0,
-                    'step' => 1,
-                ],
-            ])
             ->add('image', FileType::class, [
                 'label' => 'Product Image (JPEG or PNG file)',
                 'mapped' => false,

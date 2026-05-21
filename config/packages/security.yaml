@@ -13,7 +13,12 @@ security:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
 
-            
+        # Mobile + registration endpoints (no auth required)
+        api_public:
+            pattern: ^/api/(register|verify-email|resend-verification|mobile/)
+            stateless: true
+            security: false
+
         api_platform:
             pattern: ^/api
             stateless: true
@@ -55,22 +60,26 @@ security:
         - { path: ^/api/register, roles: PUBLIC_ACCESS }
         - { path: ^/api/verify-email, roles: PUBLIC_ACCESS }
         - { path: ^/api/resend-verification, roles: PUBLIC_ACCESS }
+        - { path: ^/api/mobile/health, roles: PUBLIC_ACCESS }
+        - { path: ^/api/mobile/profile, roles: PUBLIC_ACCESS }
         - { path: ^/api/mobile/products, roles: PUBLIC_ACCESS }
         - { path: ^/api/mobile/categories, roles: PUBLIC_ACCESS }
-        - { path: ^/api/mobile/contact, roles: PUBLIC_ACCESS }
+        - { path: ^/api/mobile/customer, roles: PUBLIC_ACCESS }
+        - { path: ^/api/mobile/google-auth, roles: PUBLIC_ACCESS }
         - { path: ^/about, roles: PUBLIC_ACCESS }
         - { path: ^/products, roles: PUBLIC_ACCESS }
         - { path: ^/contact, roles: PUBLIC_ACCESS }
         - { path: ^/api/docs, roles: PUBLIC_ACCESS }
-        - { path: ^/api, roles: ROLE_USER }
+        - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }
         - { path: ^/admin, roles: ROLE_ADMIN }
         - { path: ^/admin/users, roles: ROLE_ADMIN }
         - { path: ^/admin/logs, roles: ROLE_ADMIN }
         - { path: ^/admin/dashboard, roles: ROLE_ADMIN }
-        - { path: ^/home, roles: PUBLIC_ACCESS }
-        - { path: ^/staff, roles: ROLE_USER }
+        - { path: ^/staff, roles: ROLE_STAFF }
+        - { path: ^/stock, roles: [ROLE_STAFF, ROLE_ADMIN] }
         - { path: ^/profile, roles: ROLE_USER }
         - { path: ^/verfy-email, roles: PUBLIC_ACCESS }
+        - { path: ^/, roles: PUBLIC_ACCESS }
 
 when@test:
     security:

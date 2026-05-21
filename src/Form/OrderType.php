@@ -18,6 +18,15 @@ class OrderType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $isEditMode = $options['edit_mode'] ?? false;
+        $products = $options['products'] ?? [];
+        
+        $productChoices = [];
+        $productAttrs = [];
+        foreach ($products as $product) {
+            $name = $product->getName();
+            $productChoices[$name] = $name;
+            $productAttrs[$name] = ['data-price' => $product->getPrice(), 'data-stock' => $product->getStock()];
+        }
         
         $builder
             ->add('customer', EntityType::class, [
@@ -28,9 +37,12 @@ class OrderType extends AbstractType
                 'required' => true,
                 'disabled' => $isEditMode, // Disable in edit mode
             ])
-            ->add('productName', TextType::class, [
+            ->add('productName', ChoiceType::class, [
                 'label' => 'Product Name',
-                'attr' => ['placeholder' => 'Enter product name'],
+                'choices' => $productChoices,
+                'choice_attr' => $productAttrs,
+                'placeholder' => 'Select a product',
+                'required' => true,
                 'disabled' => $isEditMode, // Disable in edit mode
             ])
             ->add('quantity', NumberType::class, [
@@ -45,13 +57,14 @@ class OrderType extends AbstractType
             ->add('price', NumberType::class, [
                 'label' => 'Price',
                 'scale' => 2,
-                'attr' => ['placeholder' => 'Enter price'],
+                'attr' => ['placeholder' => 'Enter price', 'readonly' => true], // Make readonly since auto-filled
                 'disabled' => $isEditMode, // Disable in edit mode
             ])
             ->add('status', ChoiceType::class, [
                 'label' => 'Status',
                 'choices' => [
                     'Pending' => 'pending',
+                    'Shipped' => 'shipped',
                     'Processing' => 'processing',
                     'Delivered' => 'delivered',
                     'Cancelled' => 'cancelled',
@@ -73,6 +86,7 @@ class OrderType extends AbstractType
             'csrf_field_name' => '_token',
             'csrf_token_id'   => 'order_item', // unique ID for this form
             'edit_mode' => false, // Option to enable edit mode (only status editable)
+            'products' => [], // Array of Product entities
         ]);
     }
 }

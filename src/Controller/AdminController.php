@@ -34,6 +34,18 @@ class AdminController extends AbstractController
         $totalCustomers = $em->getRepository(Customer::class)->count([]);
         $totalRecords = $totalProducts + $totalCategories + $totalOrders + $totalCustomers;
 
+        // Calculate total revenue
+        $totalRevenue = $em->getRepository(Order::class)
+            ->createQueryBuilder('o')
+            ->select('SUM(o.quantity * o.price)')
+            ->getQuery()
+            ->getSingleScalarResult() ?? 0;
+
+        // Get chart data
+        $dailySales = $em->getRepository(Order::class)->getDailySalesLast7Days();
+        $monthlyRevenue = $em->getRepository(Order::class)->getMonthlyRevenueLast6Months();
+        $categoryDistribution = $em->getRepository(Product::class)->getCategoryDistribution();
+
         // Get recent activities
         $recentActivities = $logRepository->findRecent(10);
 
@@ -45,6 +57,10 @@ class AdminController extends AbstractController
             'total_categories' => $totalCategories,
             'total_orders' => $totalOrders,
             'total_customers' => $totalCustomers,
+            'total_revenue' => $totalRevenue,
+            'daily_sales' => $dailySales,
+            'monthly_revenue' => $monthlyRevenue,
+            'category_distribution' => $categoryDistribution,
             'recent_activities' => $recentActivities,
         ]);
     }

@@ -476,6 +476,16 @@
                 </div>
             </a>
 
+            <a href="{{ path('app_stock_management') }}" class="action-card">
+                <div class="action-icon">
+                    <i class="fas fa-warehouse"></i>
+                </div>
+                <div class="action-content">
+                    <h3>Stock Management</h3>
+                    <p>Update product inventory</p>
+                </div>
+            </a>
+
             <a href="{{ path('app_customer_index') }}" class="action-card">
                 <div class="action-icon">
                     <i class="fas fa-users"></i>
@@ -554,13 +564,28 @@
         // Sales Chart (Line Chart)
         const salesCtx = document.getElementById('salesChart');
         if (salesCtx) {
+            // Prepare sales data
+            const salesLabels = [];
+            const salesData = [];
+            const dailySales = {{ daily_sales|json_encode|raw }};
+
+            // Get last 7 days
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                const dateStr = date.toISOString().split('T')[0];
+                const dayName = date.toLocaleDateString('en-US', { weekday: 'short' });
+                salesLabels.push(dayName);
+                salesData.push(dailySales[dateStr] || 0);
+            }
+
             new Chart(salesCtx, {
                 type: 'line',
                 data: {
-                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    labels: salesLabels,
                     datasets: [{
                         label: 'Sales',
-                        data: [1200, 1900, 1500, 2200, 1800, 2400, 2100],
+                        data: salesData,
                         borderColor: chartColors.primary,
                         backgroundColor: 'rgba(26, 26, 26, 0.05)',
                         tension: 0.4,
@@ -614,19 +639,27 @@
         // Category Chart (Doughnut Chart)
         const categoryCtx = document.getElementById('categoryChart');
         if (categoryCtx) {
+            // Prepare category data
+            const categoryLabels = [];
+            const categoryData = [];
+            {% for category in category_distribution %}
+                categoryLabels.push('{{ category.category|default('Uncategorized') }}');
+                categoryData.push({{ category.count }});
+            {% endfor %}
+
+            // Default colors for categories
+            const categoryColors = [
+                '#1a1a1a', '#4a4a4a', '#7a7a7a', '#a0a0a0', '#d0d0d0',
+                '#2d3748', '#4a5568', '#718096', '#a0aec0', '#cbd5e0'
+            ];
+
             new Chart(categoryCtx, {
                 type: 'doughnut',
                 data: {
-                    labels: ['Dog Food', 'Cat Food', 'Toys', 'Accessories', 'Others'],
+                    labels: categoryLabels.length > 0 ? categoryLabels : ['No Data'],
                     datasets: [{
-                        data: [35, 30, 15, 12, 8],
-                        backgroundColor: [
-                            '#1a1a1a',
-                            '#4a4a4a',
-                            '#7a7a7a',
-                            '#a0a0a0',
-                            '#d0d0d0'
-                        ],
+                        data: categoryData.length > 0 ? categoryData : [1],
+                        backgroundColor: categoryColors.slice(0, Math.max(categoryLabels.length, 1)),
                         borderWidth: 0,
                         hoverOffset: 8
                     }]
@@ -653,13 +686,33 @@
         // Revenue Chart (Bar Chart)
         const revenueCtx = document.getElementById('revenueChart');
         if (revenueCtx) {
+            // Prepare revenue data
+            const revenueLabels = [];
+            const revenueData = [];
+            const monthlyRevenue = {{ monthly_revenue|json_encode|raw }};
+
+            // Get last 6 months
+            for (let i = 5; i >= 0; i--) {
+                const date = new Date();
+                date.setMonth(date.getMonth() - i);
+                const year = date.getFullYear();
+                const month = date.getMonth() + 1;
+                const key = year + '-' + (month < 10 ? '0' + month : month);
+                const monthName = date.toLocaleDateString('en-US', { month: 'short' });
+                const label = monthName + ' ' + year;
+
+                revenueLabels.push(label);
+                const found = monthlyRevenue.find(item => item.year === year && item.month === month);
+                revenueData.push(found ? found.total : 0);
+            }
+
             new Chart(revenueCtx, {
                 type: 'bar',
                 data: {
-                    labels: ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+                    labels: revenueLabels,
                     datasets: [{
                         label: 'Revenue (₱)',
-                        data: [45000, 52000, 48000, 61000, 55000, 67000],
+                        data: revenueData,
                         backgroundColor: chartColors.primary,
                         borderColor: chartColors.primary,
                         borderWidth: 0,

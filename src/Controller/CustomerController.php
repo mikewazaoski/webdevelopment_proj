@@ -20,12 +20,8 @@ class CustomerController extends AbstractController
     #[Route('/', name: 'app_customer_index', methods: ['GET'])]
     public function index(CustomerRepository $customerRepository): Response
     {
-        // Staff can only see their own records, admins see all
-        if ($this->isGranted('ROLE_ADMIN')) {
-            $customers = $customerRepository->findAll();
-        } else {
-            $customers = $customerRepository->findBy(['createdBy' => $this->getUser()]);
-        }
+        // Both staff and admins can see all customers
+        $customers = $customerRepository->findAll();
 
         return $this->render('customer/index.html.twig', [
             'customers' => $customers,
@@ -71,11 +67,7 @@ class CustomerController extends AbstractController
     #[Route('/{id}', name: 'app_customer_show', methods: ['GET'])]
     public function show(Customer $customer): Response
     {
-        // Staff can only view their own records
-        if (!$this->isGranted('ROLE_ADMIN') && $customer->getCreatedBy() !== $this->getUser()) {
-            throw $this->createAccessDeniedException('You can only view your own records.');
-        }
-
+        // Both staff and admins can view any customer
         return $this->render('customer/show.html.twig', [
             'customer' => $customer,
         ]);
@@ -84,10 +76,7 @@ class CustomerController extends AbstractController
     #[Route('/{id}/edit', name: 'app_customer_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Customer $customer, EntityManagerInterface $entityManager, ActivityLogService $logService): Response
     {
-        // Staff can only edit their own records
-        if (!$this->isGranted('ROLE_ADMIN') && $customer->getCreatedBy() !== $this->getUser()) {
-            throw $this->createAccessDeniedException('You can only edit your own records.');
-        }
+        // Both staff and admins can edit any customer
 
         $form = $this->createForm(CustomerType::class, $customer);
         $form->handleRequest($request);
@@ -120,10 +109,7 @@ class CustomerController extends AbstractController
     #[Route('/{id}', name: 'app_customer_delete', methods: ['POST'])]
     public function delete(Request $request, Customer $customer, EntityManagerInterface $entityManager, ActivityLogService $logService): Response
     {
-        // Staff can only delete their own records
-        if (!$this->isGranted('ROLE_ADMIN') && $customer->getCreatedBy() !== $this->getUser()) {
-            throw $this->createAccessDeniedException('You can only delete your own records.');
-        }
+        // Both staff and admins can delete any customer
 
         if ($this->isCsrfTokenValid('delete'.$customer->getId(), $request->request->get('_token'))) {
             $customerId = $customer->getId();
